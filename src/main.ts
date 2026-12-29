@@ -2507,6 +2507,26 @@ function isUnsupportedProviderId(
 
 const GROUP_SKILL_PRESETS: Array<Omit<GroupSharedSkill, "id" | "enabled">> = [
   {
+    name: "AInvest · 盘前简报",
+    description: "按美东交易日梳理隔夜事件和今日催化剂。",
+    content: "先声明数据截止时间和时区。按关注列表列出隔夜事件、受影响标的、今日公布时间和原始链接。区分盘前与前收盘价格。无法取得最新数据时标明缺失，禁止猜测行情。",
+  },
+  {
+    name: "AInvest · 财报复核",
+    description: "对齐实际值、市场预期、同比和管理层指引。",
+    content: "以公司公告或监管文件为准，注明报告期、币种和单位。表列营收、每股收益、利润率的实际值、预期来源、去年同期和差异。区分 GAAP 和调整口径。单列管理层指引、风险与待核实项。",
+  },
+  {
+    name: "AInvest · 多空辩论",
+    description: "让成员分别提出论据、反证和可验证条件。",
+    content: "首位成员列出支持投资假设的三条事实，第二位用独立证据反驳，后续成员复核来源和日期。结论分为共识、争议、可能推翻假设的指标与下次核验时间。不代替用户做交易决定。",
+  },
+  {
+    name: "AInvest · 增长复盘",
+    description: "拆解访问、注册、激活和付费漏斗。",
+    content: "仅使用已提供的脱敏汇总数据。先核对时间窗、渠道、端和去重口径，再列各环节人数、转化率与环比百分点变化。区分流量结构和转化变化，提出一项含主指标、护栏和停止条件的对照实验。",
+  },
+  {
     name: "极致简洁中文",
     description: "约束各成员直接给结论和关键点，禁止寒暄和铺垫。",
     content: "统一使用简体中文回复；直接给结论、关键依据和可执行方案，禁止客套和冗余铺垫。",
@@ -2708,7 +2728,7 @@ const ICON_PANEL_RIGHT_OPEN = `<svg width="15" height="15" viewBox="0 0 24 24" f
 const ICON_PANEL_RIGHT_CLOSE = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="15" y1="3" x2="15" y2="21"/><polyline points="10 9 13 12 10 15"/></svg>`;
 const ICON_CHEVRON_DOWN = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
 const ICON_CHEVRON_RIGHT = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
-const PROJECT_GITHUB_URL = "https://github.com/ldjx7/multi-agent-account-manager";
+const PROJECT_GITHUB_URL = "https://github.com/MetapeAI/ainvest-agent-manager";
 const ICON_GITHUB = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>`;
 const ICON_WIN_MIN = `<svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.4"><line x1="2" y1="6" x2="10" y2="6"/></svg>`;
 const ICON_WIN_MAX = `<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="2.5" width="7" height="7" rx="0.8"/></svg>`;
@@ -2720,6 +2740,7 @@ const ICON_BRAIN = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" 
 const ICON_NOTEBOOK_SM = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="15" y2="7"/></svg>`;
 
 const CUSTOM_SITE_PRESETS: Array<{ name: string; shortName: string; entryUrl: string; allowedHosts: string }> = [
+  { name: "AInvest", shortName: "AInvest", entryUrl: "https://www.ainvest.com/", allowedHosts: "ainvest.com, accounts.google.com" },
   { name: "ChatGPT", shortName: "GPT", entryUrl: "https://chatgpt.com/", allowedHosts: "auth.openai.com, openai.com" },
   { name: "Claude", shortName: "Claude", entryUrl: "https://claude.ai/", allowedHosts: "accounts.google.com" },
   { name: "Gemini", shortName: "Gemini", entryUrl: "https://gemini.google.com/", allowedHosts: "accounts.google.com" },
@@ -2936,7 +2957,7 @@ let nativeLanguageUpdate = Promise.resolve();
 
 function syncNativeLanguage(): Promise<void> {
   const language = getLanguage();
-  document.title = t("叠号");
+  document.title = t("AInvest Workspace");
   nativeLanguageUpdate = nativeLanguageUpdate
     .then(() => invoke<void>("set_app_language", { language }))
     .catch(() => {});
@@ -7121,7 +7142,11 @@ function bindInlineProxySponsorRoots(): void {
 }
 
 function renderAppLogoSvg(className: string): string {
-  return `<svg class="${className}" viewBox="0 0 512 512" aria-label="${tHtml("叠号")}" role="img"><rect x="20" y="20" width="472" height="472" rx="112" fill="#1556E8"/><rect x="127" y="130" width="302" height="210" rx="36" fill="#65DED0"/><rect x="83" y="172" width="302" height="210" rx="36" fill="#F7FAFF"/><circle cx="234" cy="247" r="33" fill="#1556E8"/><path d="M 167 333 C 167 308 190 290 220 290 H 248 C 278 290 301 308 301 333 Q 301 342 292 342 H 176 Q 167 342 167 333 Z" fill="#1556E8"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="${className}" role="img" aria-label="AInvest Workspace">
+  <rect x="24" y="24" width="464" height="464" rx="114" fill="#081D35"/>
+  <path fill="#F1FAFF" d="M88 388 225 118h62l137 270h-76l-92-190-92 190z"/>
+  <path fill="#28E2B4" d="M191 388 256 260l30 63-34 65zM320 118h81v81z"/>
+</svg>`;
 }
 
 function normalizeCloudProviderUi(provider?: CloudSyncProvider | null): "self_hosted" | "webdav" {
@@ -7490,13 +7515,13 @@ function renderDesktopTopCapsuleBar(state: ManagerSnapshot): string {
     <header class="glass-topbar" data-wx-drag="1">
       <div class="glass-topbar-left" data-wx-drag="1">
         ${renderAppLogoSvg("glass-topbar-brand-img")}
-        <span class="glass-topbar-title">${tHtml("叠号")}</span>
+        <span class="glass-topbar-title">${tHtml("AInvest Workspace")}</span>
         <div class="lg-topbar-nav-chips">
           <button class="lg-topbar-chip ${desktopTab === "contacts" ? "active" : ""}" data-desktop-tab="contacts" type="button">${tHtml("通讯录")}</button>
           <button class="lg-topbar-chip ${desktopTab === "pools" ? "active" : ""}" data-desktop-tab="pools" type="button">${tHtml("代理池")}</button>
           <button class="lg-topbar-chip ${desktopTab === "notes" ? "active" : ""}" data-desktop-tab="notes" type="button">${tHtml("笔记本")}</button>
           ${extTabsHtml}
-          <button id="topbar-thanks-btn" class="lg-topbar-chip thanks-chip ${modal.kind === "thanks" ? "active" : ""}" title="${tHtml("特别感谢 · 赞赏支持名单")}" type="button">♥ ${tHtml("特别感谢")}</button>
+          <button id="ainvest-web-btn" class="lg-topbar-chip" type="button" title="www.ainvest.com">AInvest ↗</button>
           ${renderSponsorsTopbarChip()}
           ${renderWelfareTopbarChip()}
           ${renderAnnouncementsTopbarBtn(false)}
@@ -11334,19 +11359,9 @@ async function runCheckForUpdates(silent: boolean): Promise<void> {
   }
 }
 
+// Fork builds are distributed as workflow artifacts, never via upstream hot updates.
 async function maybeAutoCheckForUpdates(): Promise<void> {
-  if (updateState.checking || updateState.installing) return;
-  const now = Date.now();
-  if (updateState.lastCheckedAt === 0) {
-    if (updateState.lastFailedAt === 0 || now - updateState.lastFailedAt >= 2 * 60 * 1000) {
-      await runCheckForUpdates(true);
-    }
-    return;
-  }
-  const interval = updateState.result?.hasUpdate ? 2 * 60 * 60 * 1000 : 30 * 60 * 1000;
-  if (now - updateState.lastCheckedAt >= interval) {
-    await runCheckForUpdates(true);
-  }
+  return;
 }
 
 async function runDownloadAndInstall(): Promise<void> {
@@ -14076,7 +14091,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
     const computerTabHtml = `
       <label class="modal-check-row">
         <input id="cu-enabled-checkbox" class="setting-checkbox" type="checkbox" ${modal.cuEnabledDraft ? "checked" : ""} ${saving ? "disabled" : ""} />
-        <span>${tHtml("允许叠号中的 AI 助手控制当前电脑（Muse / Hark / Cue / 内置大脑均可用，无需强制配置大脑）")}</span>
+        <span>${tHtml("允许AInvest Workspace中的 AI 助手控制当前电脑（Muse / Hark / Cue / 内置大脑均可用，无需强制配置大脑）")}</span>
       </label>
       ${
         remoteAllowed
@@ -14179,7 +14194,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
     const mcpTabHtml = `
       <div class="mcp-section-box">
         <div class="mcp-section-head">
-          <span class="mcp-section-title">${tHtml("本地 MCP Server（开放叠号能力给 Claude Code / Codex）")}</span>
+          <span class="mcp-section-title">${tHtml("本地 MCP Server（开放AInvest Workspace能力给 Claude Code / Codex）")}</span>
           <span class="cu-perm-pill ${localMcpSt?.running ? "ok" : "warn"}">${localMcpSt?.running ? tHtml("运行中") : tHtml("未启动")}</span>
         </div>
         <label class="modal-check-row">
@@ -15577,7 +15592,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
       <div class="${modalOverlayClass()}" role="dialog" aria-modal="true">
         <div class="modal-card brain-modal-card">
           <div class="modal-title">${tHtml("内置大脑")}</div>
-          <div class="modal-desc">${tHtml("为叠号配置唯一的主大模型（支持视觉识图与控制电脑），可用于单聊与群聊协作。")}</div>
+          <div class="modal-desc">${tHtml("为AInvest Workspace配置唯一的主大模型（支持视觉识图与控制电脑），可用于单聊与群聊协作。")}</div>
           <div class="settings-tab-body" role="tabpanel">
             ${modelTabHtml}
           </div>
@@ -16149,7 +16164,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
                 ${isDesktop || state.platform === "android" ? `<label class="pool-bypass-tun-row">
                   <input id="pool-bypass-tun-checkbox" type="checkbox" ${ppModal.bypassTunDraft ? "checked" : ""} ${saving ? "disabled" : ""} />
                   <span>${tHtml("当前代理池绕过系统 TUN 直连节点（避免与小火箭/Clash 双层代理）")}</span>
-                </label>` : `<div class="modal-hint" style="margin:0">${tHtml("iOS 沙盒不支持绕过第三方系统 VPN，请在系统代理软件中将叠号设为分流直连。")}</div>`}
+                </label>` : `<div class="modal-hint" style="margin:0">${tHtml("iOS 沙盒不支持绕过第三方系统 VPN，请在系统代理软件中将AInvest Workspace设为分流直连。")}</div>`}
                 <label class="pool-bypass-tun-row">
                   <input id="pool-dynamic-rotating-checkbox" type="checkbox" ${ppModal.dynamicRotatingDraft ? "checked" : ""} ${saving ? "disabled" : ""} />
                   <span>${tHtml("动态轮换模式（按请求/连接自动换 IP，适配住宅动态代理；同代理保活不冲突）")}</span>
@@ -18218,7 +18233,7 @@ function renderMobileMessagesTab(state: ManagerSnapshot): string {
 
   return `
     <div class="mobile-im-header wx-mob-header">
-      <div class="mobile-im-title">${tHtml("叠号")}</div>
+      <div class="mobile-im-title">${tHtml("AInvest Workspace")}</div>
       <div class="mobile-im-header-actions">
         ${renderAnnouncementsTopbarBtn(true)}
         <button id="mobile-chat-multiselect-btn" class="ghost-icon-btn ${chatMultiSelectMode ? "active" : ""}" type="button" title="${tHtml("多选管理")}" aria-label="${tHtml("多选管理")}">${ICON_MULTI_SELECT}</button>
@@ -18717,7 +18732,7 @@ function renderMobileMeTab(state: ManagerSnapshot): string {
             <span class="me-cell-icon">${ICON_GITHUB}</span>
             <span class="me-cell-main">
               <span class="me-cell-label">GitHub</span>
-              <span class="me-cell-sub">github.com/ldjx7/multi-agent-account-manager</span>
+              <span class="me-cell-sub">github.com/MetapeAI/ainvest-agent-manager</span>
             </span>
             <span class="me-cell-arrow">›</span>
           </button>
@@ -19530,7 +19545,7 @@ function renderExternalDirectStageCard(
     ? !remoteSt.allowed
       ? `<div class="wx-limit-banner warn">${tHtml("当前同步服务暂不支持跨设备远程控制电脑（仅支持同步账号、Cookie、代理池与聊天记录）。")}</div>`
       : !remoteSt.online
-        ? `<div class="wx-limit-banner warn">${tHtml("目标电脑「{0}」当前离线，请保持电脑端叠号运行并连接官方实时同步。", escapeHtml(remoteSt.hostName))}</div>`
+        ? `<div class="wx-limit-banner warn">${tHtml("目标电脑「{0}」当前离线，请保持电脑端AInvest Workspace运行并连接官方实时同步。", escapeHtml(remoteSt.hostName))}</div>`
         : !remoteSt.remoteControlEnabled
           ? `<div class="wx-limit-banner warn">${tHtml("目标电脑「{0}」未开启「允许远程控制」，请在电脑端 设置 → 电脑控制 中勾选。", escapeHtml(remoteSt.hostName))}</div>`
           : ""
@@ -20166,7 +20181,7 @@ function renderRightStage(state: ManagerSnapshot, provider: ProviderInfo): strin
                 <div class="stage-logo-tile">${renderProviderLogo(provider)}</div>
               </div>
               <div class="placeholder-title">${tHtml("正在等待系统浏览器完成 Google 授权…")}</div>
-              <div class="placeholder-desc">${tHtml("请在默认浏览器中选择 Google 账号并确认返回「叠号」，授权完成后将自动接入原生协议单聊。")}</div>
+              <div class="placeholder-desc">${tHtml("请在默认浏览器中选择 Google 账号并确认返回「AInvest Workspace」，授权完成后将自动接入原生协议单聊。")}</div>
               <div class="progress-track"><div class="progress-bar"></div></div>
               ${cueStageError ? `<div class="update-error-box" role="alert">${escapeHtml(tBackend(cueStageError))}</div>` : ""}
               <div class="cue-stage-actions">
@@ -20210,7 +20225,7 @@ function renderRightStage(state: ManagerSnapshot, provider: ProviderInfo): strin
               <div class="stage-logo-tile">${renderProviderLogo(provider)}</div>
             </div>
             <div class="placeholder-title">${tHtml("正在等待系统浏览器完成授权…")}</div>
-            <div class="placeholder-desc">${tHtml("请在默认浏览器中选择登录账号，授权完成后将自动同步会话并返回「叠号」。")}</div>
+            <div class="placeholder-desc">${tHtml("请在默认浏览器中选择登录账号，授权完成后将自动同步会话并返回「AInvest Workspace」。")}</div>
             <div class="progress-track"><div class="progress-bar"></div></div>
             ${harkStageError ? `<div class="update-error-box" role="alert">${escapeHtml(tBackend(harkStageError))}</div>` : ""}
             <div class="cue-stage-actions">
@@ -24894,9 +24909,8 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
     void invoke("open_external_url", { url: PROJECT_GITHUB_URL }).catch(() => {});
   });
 
-  document.querySelector("#topbar-thanks-btn")?.addEventListener("click", () => {
-    if (modal.kind !== "none") return;
-    void openSpecialThanksModal(false);
+  document.querySelector("#ainvest-web-btn")?.addEventListener("click", () => {
+    void invoke("open_external_url", { url: "https://www.ainvest.com/" }).catch((err) => window.alert(String(err)));
   });
 
   document.querySelector("#thanks-refresh-btn")?.addEventListener("click", () => {
@@ -37480,7 +37494,7 @@ async function bootstrap(): Promise<void> {
       );
       if (inputEl) {
         const tpl = [
-          "请帮我设计一个叠号创意工作台工作流，并用以下格式输出 JSON：",
+          "请帮我设计一个AInvest Workspace创意工作台工作流，并用以下格式输出 JSON：",
           "```diehao-workflow",
           '{"name":"工作流名称","nodes":[{"key":"n1","kind":"text","title":"脚本","prompt":"..."},{"key":"n2","kind":"ai_image","title":"出图","prompt":"...","candidate_count":2,"aspect_ratio":"9:16"},{"key":"n3","kind":"ai_video","title":"图生视频","prompt":"...","duration_secs":10,"aspect_ratio":"9:16"},{"key":"n4","kind":"export","title":"导出"}],"edges":[{"from":"n1","to":"n2"},{"from":"n2","to":"n3"},{"from":"n3","to":"n4"}]}',
           "```",
@@ -38470,7 +38484,7 @@ function renderImChannelsSettingsCard(
           })
           .join("")}
       </div>`
-    : `<div class="modal-hint">${tHtml("暂未配置外部消息通道。接入后可在微信或 QQ 里直接给叠号群聊或单聊账号发指令并接收回复。")}</div>`;
+    : `<div class="modal-hint">${tHtml("暂未配置外部消息通道。接入后可在微信或 QQ 里直接给AInvest Workspace群聊或单聊账号发指令并接收回复。")}</div>`;
 
   const ed = m.imEditing;
   const editorHtml = ed

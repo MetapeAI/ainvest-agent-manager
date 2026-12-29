@@ -1431,9 +1431,9 @@ async fn set_app_language(
   #[cfg(desktop)]
   {
     let (toggle, quit, tooltip) = if english {
-      ("Show / Hide Window", "Quit Diehao", "Diehao · AI Account Manager")
+      ("Show / Hide Window", "Quit AInvest Workspace", "AInvest Workspace · AI Account Manager")
     } else {
-      ("显示 / 隐藏窗口", "退出叠号", "叠号 · AI 助手账号切换器")
+      ("显示 / 隐藏窗口", "退出AInvest Workspace", "AInvest Workspace · AI 助手账号切换器")
     };
     let items = app.state::<TrayItems>();
     items.toggle.set_text(toggle).map_err(|err| err.to_string())?;
@@ -4001,24 +4001,24 @@ fn resolve_default_app_data_dir() -> Option<std::path::PathBuf> {
       std::path::PathBuf::from(home)
         .join("Library")
         .join("Application Support")
-        .join("com.ldjx.accountmanager")
+        .join("ai.metape.ainvest.workspace")
     });
   }
   #[cfg(windows)]
   {
     return std::env::var_os("APPDATA")
-      .map(|appdata| std::path::PathBuf::from(appdata).join("com.ldjx.accountmanager"));
+      .map(|appdata| std::path::PathBuf::from(appdata).join("ai.metape.ainvest.workspace"));
   }
   #[cfg(all(not(target_os = "macos"), not(windows)))]
   {
     if let Some(xdg) = std::env::var_os("XDG_DATA_HOME").filter(|v| !v.is_empty()) {
-      return Some(std::path::PathBuf::from(xdg).join("com.ldjx.accountmanager"));
+      return Some(std::path::PathBuf::from(xdg).join("ai.metape.ainvest.workspace"));
     }
     std::env::var_os("HOME").map(|home| {
       std::path::PathBuf::from(home)
         .join(".local")
         .join("share")
-        .join("com.ldjx.accountmanager")
+        .join("ai.metape.ainvest.workspace")
     })
   }
 }
@@ -4198,9 +4198,9 @@ pub fn run() {
         use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 
         let (toggle_label, quit_label, tooltip_label) = if session_mgr.is_ui_english() {
-          ("Show / Hide Window", "Quit Diehao", "Diehao · AI Account Manager")
+          ("Show / Hide Window", "Quit AInvest Workspace", "AInvest Workspace · AI Account Manager")
         } else {
-          ("显示 / 隐藏窗口", "退出叠号", "叠号 · AI 助手账号切换器")
+          ("显示 / 隐藏窗口", "退出AInvest Workspace", "AInvest Workspace · AI 助手账号切换器")
         };
         let toggle_item = MenuItem::with_id(app, "tray_toggle", toggle_label, true, None::<&str>)?;
         let sep_item = PredefinedMenuItem::separator(app)?;

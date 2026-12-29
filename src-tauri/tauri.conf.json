@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "叠号",
+  "productName": "AInvest Workspace",
   "version": "0.9.19",
-  "identifier": "com.ldjx.accountmanager",
+  "identifier": "ai.metape.ainvest.workspace",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -18,7 +18,7 @@
   },
   "bundle": {
     "active": true,
-    "shortDescription": "AI 助手账号切换器",
+    "shortDescription": "AInvest research and multi-agent workspace",
     "targets": ["dmg", "nsis", "deb", "appimage"],
     "macOS": {
       "minimumSystemVersion": "13.0"

@@ -1,8 +1,8 @@
 {
-  "name": "multi-agent-account-manager",
+  "name": "ainvest-agent-manager",
   "private": true,
   "version": "0.9.19",
-  "homepage": "https://diehao.ldjx7.qzz.io",
+  "homepage": "https://github.com/MetapeAI/ainvest-agent-manager",
   "type": "module",
   "scripts": {
     "dev": "vite",
