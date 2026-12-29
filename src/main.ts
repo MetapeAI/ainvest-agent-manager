@@ -11359,11 +11359,6 @@ async function runCheckForUpdates(silent: boolean): Promise<void> {
   }
 }
 
-// Fork builds are distributed as workflow artifacts, never via upstream hot updates.
-async function maybeAutoCheckForUpdates(): Promise<void> {
-  return;
-}
-
 async function runDownloadAndInstall(): Promise<void> {
   const res = updateState.result;
   if (!res?.downloadUrl || updateState.checking || updateState.installing) return;
@@ -14091,7 +14086,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
     const computerTabHtml = `
       <label class="modal-check-row">
         <input id="cu-enabled-checkbox" class="setting-checkbox" type="checkbox" ${modal.cuEnabledDraft ? "checked" : ""} ${saving ? "disabled" : ""} />
-        <span>${tHtml("允许AInvest Workspace中的 AI 助手控制当前电脑（Muse / Hark / Cue / 内置大脑均可用，无需强制配置大脑）")}</span>
+        <span>${tHtml("允许 AInvest Workspace 中的 AI 助手控制当前电脑（Muse / Hark / Cue / 内置大脑均可用，无需强制配置大脑）")}</span>
       </label>
       ${
         remoteAllowed
@@ -14194,7 +14189,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
     const mcpTabHtml = `
       <div class="mcp-section-box">
         <div class="mcp-section-head">
-          <span class="mcp-section-title">${tHtml("本地 MCP Server（开放AInvest Workspace能力给 Claude Code / Codex）")}</span>
+          <span class="mcp-section-title">${tHtml("本地 MCP Server（开放 AInvest Workspace 能力给 Claude Code / Codex）")}</span>
           <span class="cu-perm-pill ${localMcpSt?.running ? "ok" : "warn"}">${localMcpSt?.running ? tHtml("运行中") : tHtml("未启动")}</span>
         </div>
         <label class="modal-check-row">
@@ -14507,7 +14502,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
                   </button>
                   <button id="settings-update-btn" class="settings-nav-link" type="button">
                     <span class="settings-nav-link-icon">${ICON_UPDATE}</span>
-                    <span>${tHtml("检查更新")}</span>
+                    <span>${tHtml("下载构建包")}</span>
                     ${updateState.result?.hasUpdate ? `<span class="settings-nav-badge">v${escapeHtml(updateState.result.latestVersion)}</span>` : ""}
                   </button>
                 </div>
@@ -15592,7 +15587,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
       <div class="${modalOverlayClass()}" role="dialog" aria-modal="true">
         <div class="modal-card brain-modal-card">
           <div class="modal-title">${tHtml("内置大脑")}</div>
-          <div class="modal-desc">${tHtml("为AInvest Workspace配置唯一的主大模型（支持视觉识图与控制电脑），可用于单聊与群聊协作。")}</div>
+          <div class="modal-desc">${tHtml("为 AInvest Workspace 配置唯一的主大模型（支持视觉识图与控制电脑），可用于单聊与群聊协作。")}</div>
           <div class="settings-tab-body" role="tabpanel">
             ${modelTabHtml}
           </div>
@@ -16164,7 +16159,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
                 ${isDesktop || state.platform === "android" ? `<label class="pool-bypass-tun-row">
                   <input id="pool-bypass-tun-checkbox" type="checkbox" ${ppModal.bypassTunDraft ? "checked" : ""} ${saving ? "disabled" : ""} />
                   <span>${tHtml("当前代理池绕过系统 TUN 直连节点（避免与小火箭/Clash 双层代理）")}</span>
-                </label>` : `<div class="modal-hint" style="margin:0">${tHtml("iOS 沙盒不支持绕过第三方系统 VPN，请在系统代理软件中将AInvest Workspace设为分流直连。")}</div>`}
+                </label>` : `<div class="modal-hint" style="margin:0">${tHtml("iOS 沙盒不支持绕过第三方系统 VPN，请在系统代理软件中将 AInvest Workspace 设为分流直连。")}</div>`}
                 <label class="pool-bypass-tun-row">
                   <input id="pool-dynamic-rotating-checkbox" type="checkbox" ${ppModal.dynamicRotatingDraft ? "checked" : ""} ${saving ? "disabled" : ""} />
                   <span>${tHtml("动态轮换模式（按请求/连接自动换 IP，适配住宅动态代理；同代理保活不冲突）")}</span>
@@ -18723,7 +18718,7 @@ function renderMobileMeTab(state: ManagerSnapshot): string {
           <button id="check-update-btn" class="me-cell" type="button">
             <span class="me-cell-icon">${ICON_UPDATE}</span>
             <span class="me-cell-main">
-              <span class="me-cell-label">${tHtml("检查更新")}</span>
+              <span class="me-cell-label">${tHtml("下载构建包")}</span>
             </span>
             ${hasUpdate ? `<span class="me-update-badge">v${escapeHtml(updateState.result!.latestVersion)}</span>` : ""}
             <span class="me-cell-arrow">›</span>
@@ -19545,7 +19540,7 @@ function renderExternalDirectStageCard(
     ? !remoteSt.allowed
       ? `<div class="wx-limit-banner warn">${tHtml("当前同步服务暂不支持跨设备远程控制电脑（仅支持同步账号、Cookie、代理池与聊天记录）。")}</div>`
       : !remoteSt.online
-        ? `<div class="wx-limit-banner warn">${tHtml("目标电脑「{0}」当前离线，请保持电脑端AInvest Workspace运行并连接官方实时同步。", escapeHtml(remoteSt.hostName))}</div>`
+        ? `<div class="wx-limit-banner warn">${tHtml("目标电脑「{0}」当前离线，请保持电脑端 AInvest Workspace 运行并连接官方实时同步。", escapeHtml(remoteSt.hostName))}</div>`
         : !remoteSt.remoteControlEnabled
           ? `<div class="wx-limit-banner warn">${tHtml("目标电脑「{0}」未开启「允许远程控制」，请在电脑端 设置 → 电脑控制 中勾选。", escapeHtml(remoteSt.hostName))}</div>`
           : ""
@@ -24895,14 +24890,9 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
     void invoke("open_external_url", { url: PROJECT_GITHUB_URL }).catch(() => {});
   });
 
-  document.querySelector("#settings-update-btn")?.addEventListener("click", async () => {
-    await setModal({ kind: "update" });
-    const stale =
-      !updateState.result ||
-      (!updateState.result.hasUpdate && Date.now() - updateState.lastCheckedAt > 5 * 60 * 1000);
-    if (stale && !updateState.checking && !updateState.installing) {
-      await runCheckForUpdates(false);
-    }
+  document.querySelector("#settings-update-btn")?.addEventListener("click", () => {
+    void invoke("open_external_url", { url: PROJECT_GITHUB_URL + "/actions/workflows/ainvest.yml" })
+      .catch((err) => window.alert(String(err)));
   });
 
   document.querySelector("#update-github-btn")?.addEventListener("click", () => {
@@ -31191,15 +31181,9 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
     rerenderPreservingScroll();
   });
 
-  document.querySelector("#check-update-btn")?.addEventListener("click", async () => {
-    if (modal.kind !== "none") return;
-    await setModal({ kind: "update" });
-    const stale =
-      !updateState.result ||
-      (!updateState.result.hasUpdate && Date.now() - updateState.lastCheckedAt > 5 * 60 * 1000);
-    if (stale && !updateState.checking && !updateState.installing) {
-      await runCheckForUpdates(false);
-    }
+  document.querySelector("#check-update-btn")?.addEventListener("click", () => {
+    void invoke("open_external_url", { url: PROJECT_GITHUB_URL + "/actions/workflows/ainvest.yml" })
+      .catch((err) => window.alert(String(err)));
   });
 
   document.querySelector("#update-recheck-btn")?.addEventListener("click", async () => {
@@ -37494,7 +37478,7 @@ async function bootstrap(): Promise<void> {
       );
       if (inputEl) {
         const tpl = [
-          "请帮我设计一个AInvest Workspace创意工作台工作流，并用以下格式输出 JSON：",
+          "请帮我设计一个 AInvest Workspace 创意工作台工作流，并用以下格式输出 JSON：",
           "```diehao-workflow",
           '{"name":"工作流名称","nodes":[{"key":"n1","kind":"text","title":"脚本","prompt":"..."},{"key":"n2","kind":"ai_image","title":"出图","prompt":"...","candidate_count":2,"aspect_ratio":"9:16"},{"key":"n3","kind":"ai_video","title":"图生视频","prompt":"...","duration_secs":10,"aspect_ratio":"9:16"},{"key":"n4","kind":"export","title":"导出"}],"edges":[{"from":"n1","to":"n2"},{"from":"n2","to":"n3"},{"from":"n3","to":"n4"}]}',
           "```",
@@ -38145,17 +38129,11 @@ async function bootstrap(): Promise<void> {
   window.visualViewport?.addEventListener("resize", handleDesktopLayoutChange);
   requestAnimationFrame(handleDesktopLayoutChange);
   void refreshProxyHealth(snapshot.selectedProviderId);
-  setTimeout(() => {
-    void runCheckForUpdates(true);
-  }, 3000);
   let lastWelfareFocusRefreshAt = 0;
   setTimeout(() => {
     lastWelfareFocusRefreshAt = Date.now();
     void refreshWelfareData(true, true);
   }, 1500);
-  window.setInterval(() => {
-    void maybeAutoCheckForUpdates();
-  }, 30 * 60 * 1000);
   window.setInterval(() => {
     lastWelfareFocusRefreshAt = Date.now();
     void refreshWelfareData(false, true);
@@ -38168,7 +38146,6 @@ async function bootstrap(): Promise<void> {
       lastSyncedDesktopLayoutKey = "";
       syncDesktopLeftPaneWidthToBackend(false);
     }
-    void maybeAutoCheckForUpdates();
     if (Date.now() - lastWelfareFocusRefreshAt > 60 * 1000) {
       lastWelfareFocusRefreshAt = Date.now();
       void refreshWelfareData(false, true);
@@ -38300,7 +38277,6 @@ async function bootstrap(): Promise<void> {
   };
 
   window.addEventListener("online", () => {
-    void maybeAutoCheckForUpdates();
     triggerSilentSelfHostedPull();
     lastWelfareFocusRefreshAt = Date.now();
     void refreshWelfareData(false, true);
@@ -38314,7 +38290,6 @@ async function bootstrap(): Promise<void> {
       if (clearUnreadForActiveSelection(snapshot)) {
         rerenderPreservingScroll();
       }
-      void maybeAutoCheckForUpdates();
       triggerSilentSelfHostedPull();
       if (Date.now() - lastWelfareFocusRefreshAt > 60 * 1000) {
         lastWelfareFocusRefreshAt = Date.now();
@@ -38484,7 +38459,7 @@ function renderImChannelsSettingsCard(
           })
           .join("")}
       </div>`
-    : `<div class="modal-hint">${tHtml("暂未配置外部消息通道。接入后可在微信或 QQ 里直接给AInvest Workspace群聊或单聊账号发指令并接收回复。")}</div>`;
+    : `<div class="modal-hint">${tHtml("暂未配置外部消息通道。接入后可在微信或 QQ 里直接给 AInvest Workspace 群聊或单聊账号发指令并接收回复。")}</div>`;
 
   const ed = m.imEditing;
   const editorHtml = ed

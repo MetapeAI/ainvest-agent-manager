@@ -4,11 +4,14 @@ on:
   push:
     branches: [main]
     paths: ['src/**', 'src-tauri/**', 'public/**', 'package*.json', 'index.html', '.github/workflows/ainvest.yml', 'scripts/build-ainvest.sh']
+concurrency:
+  group: ainvest-mac-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   package:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
